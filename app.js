@@ -399,8 +399,9 @@ async function firebaseStore() {
   let unsubs = [];
   const itemsCol = week => fs.collection(db, "weeks", week, "items");
 
-  $("signin").onclick = () => authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider())
+  $("signin").onclick = () => authMod.signInWithRedirect(auth, new authMod.GoogleAuthProvider())
     .catch(e => { $("gate-note").textContent = "ההתחברות נכשלה: " + e.message; });
+  authMod.getRedirectResult(auth).catch(e => { $("gate-note").textContent = "ההתחברות נכשלה: " + e.message; });
   $("signout").onclick = () => authMod.signOut(auth);
 
   async function seedIfEmpty() {
