@@ -157,7 +157,7 @@ function render() {
         row.querySelector(".del").hidden = true;
         row.style.cursor = "default";
       } else {
-        row.querySelector(".check").onclick = e => { e.stopPropagation(); store.update(viewWeek, item.id, {x: !item.x}); };
+        row.querySelector(".check").onclick = e => { e.stopPropagation(); store.update(viewWeek, item.id, {x: !item.x, by: $("my-name").value.trim() || item.by || ""}); };
         row.querySelector(".del").onclick = e => { e.stopPropagation(); confirmInPage(`למחוק את ${item.n}?`, () => store.remove(viewWeek, item.id)); };
         row.onclick = () => openEdit(item);
       }
@@ -280,7 +280,7 @@ function wireUI() {
       const d = classify(name, chosen);
       const existing = items.find(i => !i.x && normalize(i.n) === normalize(name) && (i.u || "יח'") === u);
       if (existing && viewWeek === currentWeek) {
-        await store.update(currentWeek, existing.id, {q: (existing.q ?? 1) + q});
+        await store.update(currentWeek, existing.id, {q: (existing.q ?? 1) + q, by: $("my-name").value.trim() || existing.by || ""});
       } else {
         await store.add(currentWeek, {n:name, q, u, d, x:false, by:$("my-name").value.trim(), t:Date.now()});
       }
@@ -303,7 +303,8 @@ function wireUI() {
       n: name,
       q: $("edit-qty").value === "" ? null : Number($("edit-qty").value),
       u: $("edit-unit").value,
-      d: $("edit-category").value
+      d: $("edit-category").value,
+      by: $("my-name").value.trim() || editing.by || ""
     };
     await store.update(viewWeek, editing.id, patch);
     await rememberCat(name, patch.d);
