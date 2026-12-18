@@ -7,7 +7,7 @@
 <title>🛒 רשימת קניות</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261218c">
+<link rel="stylesheet" href="styles.css?v=20261218d">
 </head>
 <body>
 <main>
@@ -20,11 +20,11 @@
   </section>
 
   <div id="app" hidden>
-    <header class="card header-card">
+    <header class="header-card">
       <h1>🛒 רשימת קניות</h1>
+      <div id="week-label" class="week-label"></div>
       <div class="week-nav">
         <button id="prev-week" type="button">→ שבוע קודם</button>
-        <strong id="week-label"></strong>
         <button id="next-week" type="button">שבוע הבא ←</button>
       </div>
       <div id="past-banner" class="past-banner" hidden>
@@ -32,17 +32,10 @@
         <button id="goto-current" type="button">לשבוע הנוכחי</button>
       </div>
       <div class="summary">
-        <div class="summary-right">
-          <div id="remaining-count" class="big"></div>
-          <div class="sync">✓ מסונכרן עם כל בני הבית</div>
-          <div id="userbar" class="userbar" hidden><span id="who"></span> · <button id="signout" type="button">יציאה</button></div>
-        </div>
-        <div class="summary-left">
-          <div id="expected" class="big"></div>
-          <div id="left-to-buy" class="gray"></div>
-          <div id="no-price" class="gray"></div>
-          <div id="paid" class="paid"></div>
-        </div>
+        <div class="sum-row"><span id="remaining-count"></span><span class="sync">✓ מסונכרן עם כל בני הבית</span></div>
+        <div class="sum-row"><span id="expected" class="big"></span><span id="left-to-buy"></span></div>
+        <div class="sum-row"><span id="no-price"></span><span id="paid" class="big"></span></div>
+        <div id="userbar" class="userbar" hidden><span id="who"></span> · <button id="signout" type="button">יציאה</button></div>
       </div>
     </header>
 
@@ -66,9 +59,9 @@
         </label>
       </div>
       <button class="add-btn" type="submit">הוסף</button>
-      <p class="help">ברירת המחדל לכמות היא 1. אפשר גם לכתוב בשורה "קילו עגבניות" או "חצי קילו גבינה". כשבוחרים קטגוריה, הרשימה זוכרת אותה למוצר הזה גם בפעם הבאה.</p>
-      <label class="my-name">השם שלי: <input id="my-name" placeholder="לא חובה" autocomplete="name"></label>
     </form>
+    <p class="help">ברירת המחדל לכמות היא 1. אפשר גם לכתוב בשורה "קילו עגבניות" או "חצי קילו גבינה". כשבוחרים קטגוריה, הרשימה זוכרת אותה למוצר הזה גם בפעם הבאה.</p>
+    <label class="my-name">השם שלי: <input id="my-name" placeholder="לא חובה" autocomplete="name"></label>
 
     <div id="loading" class="note" hidden>טוען את הרשימה…</div>
     <div id="list"></div>
@@ -133,8 +126,8 @@
 </div>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="config.js?v=20261218c"></script>
-<script src="seed-data.js?v=20261218c"></script>
-<script type="module" src="app.js?v=20261218c"></script>
+<script src="config.js?v=20261218d"></script>
+<script src="seed-data.js?v=20261218d"></script>
+<script type="module" src="app.js?v=20261218d"></script>
 </body>
 </html>

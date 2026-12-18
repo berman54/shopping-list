@@ -61,3 +61,27 @@ body{font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 .del{min-width:44px;min-height:44px}
 .item .by{color:#9aa79b;font-size:12px;font-weight:400}
 #confirm-text{font-size:17px;font-weight:600;text-align:center}
+
+/* Match original Claude design (screenshot 2026-12-18) */
+body{background:#f4f6f1}
+main{padding:0 14px 14px}
+.header-card{background:#1e6b3a;color:#fff;margin:0 -14px;padding:26px 20px 74px}
+.header-card h1{text-align:right;font-size:38px;font-weight:800;margin:0 0 8px}
+.week-label{font-size:21px;font-weight:700;margin-bottom:14px}
+.week-nav{justify-content:flex-start;gap:10px}
+.week-nav button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;padding:13px 20px;font-size:17px;font-weight:600}
+.week-nav button:disabled{opacity:.45}
+.summary{display:block;margin-top:18px;font-size:18px}
+.sum-row{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+.sum-row .big{font-size:30px;font-weight:800}
+.sync{background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:5px 14px;font-size:15px}
+.userbar{color:rgba(255,255,255,.75);margin-top:12px}
+.userbar button{color:#fff}
+.past-banner{margin-top:14px}
+.add-card{position:static;margin-top:-56px;border-radius:20px;padding:18px}
+.help{font-size:15px;margin:2px 4px 14px}
+.my-name{margin:0 4px 16px;font-size:16px}
+.my-name input{max-width:320px;margin-top:0}
+.category-head{background:#2f9248;font-size:19px;padding:13px 16px}
+.count-chip{background:rgba(255,255,255,.25)}
+.item.bought .check{background:#1e7a3c;border-color:#1e7a3c}
