@@ -148,7 +148,7 @@ function render() {
       row.className = "item" + (item.x ? " bought" : "");
       row.innerHTML = `
         <button class="check" aria-label="${item.x ? "בטל סימון" : "סמן כנקנה"}: ${esc(item.n)}">${item.x ? "✓" : ""}</button>
-        <div class="name">${esc(item.n)}${item.by ? ` <span class="by">${esc(item.by)}</span>` : ""}
+        <div class="name">${esc(item.n)}${item.by ? ` <span class="by">(${esc(item.by)})</span>` : ""}
           <div class="meta">${item.q != null ? `${item.q} ${esc(item.u || "יח'")}` : ""}${est != null ? ` &nbsp;≈ ${fmtMoney(est)}` : ""}</div>
         </div>
         <button class="del" aria-label="מחק ${esc(item.n)}">🗑</button>`;
