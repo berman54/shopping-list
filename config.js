@@ -3,16 +3,17 @@
 // controlled by Firebase Authentication + Firestore security rules.
 window.SHOPPING_CONFIG = {
   firebase: {
-    apiKey: "REPLACE_ME",
-    authDomain: "REPLACE_ME.firebaseapp.com",
-    projectId: "REPLACE_ME",
-    storageBucket: "REPLACE_ME.appspot.com",
-    messagingSenderId: "REPLACE_ME",
-    appId: "REPLACE_ME"
+    apiKey: "AIzaSyD6bxjA2d0tksg2oAC6szidkecPT6KcEk8",
+    authDomain: "family-shopping-list-b239b.firebaseapp.com",
+    projectId: "family-shopping-list-b239b",
+    storageBucket: "family-shopping-list-b239b.firebasestorage.app",
+    messagingSenderId: "154338326885",
+    appId: "1:154338326885:web:3339c42bd204687437898c"
   },
   // Google account emails allowed to use the family list.
   allowedEmails: [
     "berman.tal@gmail.com",
+    "tal@wowsigns.co.il",
     "berman.ravid@gmail.com",
     "bermantal54@gmail.com",
     "gybrmn@gmail.com"
