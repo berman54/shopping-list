@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#eef2ec;color:#1d2a20}
+main{max-width:640px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(30,50,35,.08)}
+h1{margin:0 0 10px;font-size:28px;text-align:center}
+.week-nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.week-nav button{background:#fff;border:1px solid #d5ded2;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer}
+.week-nav button:disabled{opacity:.4;cursor:default}
+.past-banner{background:#fff7d6;border:1px solid #ecd97a;border-radius:12px;padding:10px;margin-top:10px;font-size:14px}
+.past-banner button{margin-inline-start:8px;border:1px solid #d8c25a;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer}
+.summary{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.summary-left{text-align:left}
+.big{font-size:21px;font-weight:800}
+.sync{color:#1d9d4e;font-size:14px;margin-top:2px}
+.gray{color:#7a877c;font-size:14px}
+.paid{font-weight:700;margin-top:2px}
+.userbar{font-size:13px;color:#7a877c;margin-top:4px}
+.userbar button{border:0;background:none;color:#7a877c;cursor:pointer;padding:0;font-size:13px;text-decoration:underline}
+.add-card{position:sticky;top:8px;z-index:5}
+input,select{width:100%;padding:11px;border:1px solid #ccd8ca;border-radius:10px;font-size:16px;background:#fff;margin-top:5px}
+#item-name{font-size:18px;padding:13px}
+.add-row{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:10px 0}
+label{font-weight:600;font-size:14px}
+.add-btn{width:100%;background:#f04e23;color:#fff;border:0;border-radius:12px;padding:13px;font-size:18px;font-weight:800;cursor:pointer}
+.help{color:#7a877c;font-size:13px;line-height:1.5}
+.my-name{display:flex;align-items:center;gap:8px}
+.my-name input{flex:1}
+.category{margin-bottom:12px;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(30,50,35,.08);background:#fff}
+.category-head{background:#37473d;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-weight:800;font-size:17px}
+.count-chip{background:#5a6d60;border-radius:999px;padding:2px 10px;font-size:13px}
+.item{display:flex;align-items:center;gap:11px;padding:11px 14px;border-top:1px solid #eef2ec;cursor:pointer}
+.item:first-of-type{border-top:0}
+.check{width:27px;height:27px;flex:0 0 27px;border:2px solid #b9c6ba;border-radius:8px;background:#fff;color:#fff;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.item.bought{background:#f2f6f0}
+.item.bought .check{background:#22b14c;border-color:#22b14c}
+.item .name{flex:1;font-weight:700;font-size:17px}
+.item.bought .name{color:#93a294;text-decoration:line-through}
+.item .meta{color:#7a877c;font-size:13px;font-weight:400;margin-top:1px}
+.del{border:0;background:none;font-size:17px;opacity:.55;cursor:pointer;padding:6px}
+.footer-card{text-align:center}
+.footer-card strong{display:block;font-size:18px;margin-bottom:10px}
+.footer-card button{display:block;width:100%;background:#fff;border:1px solid #ccd8ca;border-radius:12px;padding:11px;font-size:16px;margin-top:8px;cursor:pointer}
+.footer-card button.danger{color:#d92d20;border-color:#f3c6c0}
+#receipts-card h2{margin:0 0 10px;font-size:19px}
+.receipt{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #eef2ec}
+.receipt:first-of-type{border-top:0}
+.note{color:#7a877c;text-align:center;padding:14px}
+.modal{position:fixed;inset:0;background:rgba(20,30,22,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.modal-card{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:440px}
+.modal-card h2{margin:0 0 12px}
+.modal-card label{display:block;margin-bottom:10px}
+.modal-buttons{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:6px}
+.modal-buttons>button:last-child{background:#fff;border:1px solid #ccd8ca;border-radius:12px;font-size:16px;cursor:pointer}
+body{font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+#suggestions{margin-top:8px}
+#suggestions .sugg-title{color:#7a877c;font-size:13px;margin-bottom:6px}
+#suggestions .chips{display:flex;flex-wrap:wrap;gap:7px}
+#suggestions button{background:#f2f6f0;border:1px solid #ccd8ca;border-radius:999px;padding:9px 13px;font-size:15px;cursor:pointer;min-height:44px}
+.check{width:32px;height:32px;flex-basis:32px}
+.del{min-width:44px;min-height:44px}
+.item .by{color:#9aa79b;font-size:12px;font-weight:400}
+#confirm-text{font-size:17px;font-weight:600;text-align:center}

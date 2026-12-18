@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#37473d">
+<title>🛒 רשימת קניות</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <section id="gate" class="card" hidden>
+    <h1>🛒 רשימת קניות</h1>
+    <p>הרשימה משותפת לבני הבית בלבד. התחברו עם חשבון Google שהוזמן לרשימה.</p>
+    <button id="signin" class="add-btn" type="button">התחברות עם Google</button>
+    <p id="gate-note" class="note"></p>
+  </section>
+
+  <div id="app" hidden>
+    <header class="card header-card">
+      <h1>🛒 רשימת קניות</h1>
+      <div class="week-nav">
+        <button id="prev-week" type="button">→ שבוע קודם</button>
+        <strong id="week-label"></strong>
+        <button id="next-week" type="button">שבוע הבא ←</button>
+      </div>
+      <div id="past-banner" class="past-banner" hidden>
+        אתם צופים בשבוע קודם — אפשר עדיין לערוך אותו, אבל פריטים חדשים יתווספו לשבוע הנוכחי.
+        <button id="goto-current" type="button">לשבוע הנוכחי</button>
+      </div>
+      <div class="summary">
+        <div class="summary-right">
+          <div id="remaining-count" class="big"></div>
+          <div class="sync">✓ מסונכרן עם כל בני הבית</div>
+          <div id="userbar" class="userbar" hidden><span id="who"></span> · <button id="signout" type="button">יציאה</button></div>
+        </div>
+        <div class="summary-left">
+          <div id="expected" class="big"></div>
+          <div id="left-to-buy" class="gray"></div>
+          <div id="no-price" class="gray"></div>
+          <div id="paid" class="paid"></div>
+        </div>
+      </div>
+    </header>
+
+    <form id="add-form" class="card add-card">
+      <input id="item-name" aria-label="מוצר להוספה" placeholder="מה צריך לקנות?" autocomplete="off">
+      <div id="suggestions" hidden></div>
+      <div class="add-row">
+        <label>כמות <input id="item-qty" type="number" min="0.25" step="0.25" placeholder="1"></label>
+        <label>קטגוריה
+          <select id="item-category">
+            <option value="auto">✨ אוטומטי</option>
+            <option value="produce">🥬 ירקות ופירות</option>
+            <option value="bakery">🍞 לחם ומאפים</option>
+            <option value="meat">🍗 בשר, עוף ודגים</option>
+            <option value="dairy">🧀 מוצרי חלב וביצים</option>
+            <option value="frozen">🧊 קפואים</option>
+            <option value="pantry">🥫 יבשים ורטבים</option>
+            <option value="cleaning">🧴 ניקיון ופארם</option>
+            <option value="other">📦 שונות</option>
+          </select>
+        </label>
+      </div>
+      <button class="add-btn" type="submit">הוסף</button>
+      <p class="help">ברירת המחדל לכמות היא 1. אפשר גם לכתוב בשורה "קילו עגבניות" או "חצי קילו גבינה". כשבוחרים קטגוריה, הרשימה זוכרת אותה למוצר הזה גם בפעם הבאה.</p>
+      <label class="my-name">השם שלי: <input id="my-name" placeholder="לא חובה" autocomplete="name"></label>
+    </form>
+
+    <div id="loading" class="note" hidden>טוען את הרשימה…</div>
+    <div id="list"></div>
+
+    <footer class="card footer-card">
+      <strong id="footer-remaining"></strong>
+      <button id="clear-bought" type="button">נקה פריטים שנקנו</button>
+      <button id="clear-all" type="button" class="danger">נקה הכל</button>
+    </footer>
+
+    <section id="receipts-card" class="card" hidden>
+      <h2>🧾 קבלות השבוע</h2>
+      <div id="receipts"></div>
+    </section>
+  </div>
+</main>
+
+<div id="edit-modal" class="modal" hidden>
+  <form id="edit-form" class="modal-card">
+    <h2>עריכת פריט</h2>
+    <label>שם <input id="edit-name" required></label>
+    <div class="add-row">
+      <label>כמות <input id="edit-qty" type="number" min="0.01" step="0.01"></label>
+      <label>יחידה
+        <select id="edit-unit">
+          <option>יח'</option><option>ק"ג</option><option>גרם</option><option>ליטר</option>
+          <option>מ"ל</option><option>חבילה</option><option>מארז</option><option>שקית</option>
+          <option>קופסה</option><option>בקבוק</option><option>צנצנת</option><option>קרטון</option><option>מגש</option>
+        </select>
+      </label>
+    </div>
+    <label>מחלקה
+      <select id="edit-category">
+        <option value="produce">🥬 ירקות ופירות</option>
+        <option value="bakery">🍞 לחם ומאפים</option>
+        <option value="meat">🍗 בשר, עוף ודגים</option>
+        <option value="dairy">🧀 מוצרי חלב וביצים</option>
+        <option value="frozen">🧊 קפואים</option>
+        <option value="pantry">🥫 יבשים ורטבים</option>
+        <option value="cleaning">🧴 ניקיון ופארם</option>
+        <option value="other">📦 שונות</option>
+      </select>
+    </label>
+    <label><span id="edit-price-label">מחיר אחרון ליחידה (₪)</span>
+      <input id="edit-price" type="number" min="0" step="0.01" placeholder="ריק = בלי הערכה">
+    </label>
+    <div class="modal-buttons">
+      <button class="add-btn" type="submit">שמור</button>
+      <button id="edit-cancel" type="button">ביטול</button>
+    </div>
+  </form>
+</div>
+
+<div id="confirm-modal" class="modal" hidden>
+  <div class="modal-card">
+    <p id="confirm-text"></p>
+    <div class="modal-buttons">
+      <button id="confirm-yes" class="add-btn" type="button">כן, לנקות</button>
+      <button id="confirm-no" type="button">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="seed-data.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
