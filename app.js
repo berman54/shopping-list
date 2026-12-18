@@ -334,6 +334,15 @@ function seedStructures() {
     if (it.price != null) prices.map[it.name] = {p:it.price, k:it.pricePer === "kg", w:it.unitWeightKg || null, d:seed.weekId};
   });
   const receiptsArr = seed.receipts.map((r, idx) => ({id:"r"+idx, date:r.date, wk:seed.weekId, store:r.store, total:r.total, discounts:0, paid:r.total, n:r.lines}));
+  (seed.previousWeeks || []).forEach(pw => {
+    weeks[pw.weekId] = {carried:true, items:{}};
+    pw.items.forEach((it, idx) => {
+      weeks[pw.weekId].items["seed" + idx] = {n:it.name, q:it.qty, u:it.unit, d:it.category, x:it.bought, by:"", t:idx};
+      if (!names.map[it.name]) names.map[it.name] = {d:it.category, c:1, t:idx};
+      if (it.price != null && !prices.map[it.name]) prices.map[it.name] = {p:it.price, k:it.pricePer === "kg", w:it.unitWeightKg || null, d:pw.weekId};
+    });
+    pw.receipts.forEach((r, idx) => receiptsArr.push({id:"r" + pw.weekId + "-" + idx, date:r.date, wk:pw.weekId, store:r.store, total:r.total, discounts:0, paid:r.total, n:r.lines}));
+  });
   return {weeks, cats, names, prices, receiptsArr};
 }
 
@@ -423,7 +432,18 @@ async function firebaseStore() {
 
   async function seedIfEmpty() {
     const snap = await fs.getDocs(fs.query(fs.collection(db, "weeks"), fs.limit(1)));
-    if (!snap.empty) return;
+    if (!snap.empty) {
+      // one-time import of historical seed weeks not yet present
+      const s = seedStructures();
+      for (const [week, wk] of Object.entries(s.weeks)) {
+        const existing = await fs.getDoc(fs.doc(db, "weeks", week));
+        if (existing.exists()) continue;
+        await fs.setDoc(fs.doc(db, "weeks", week), {carried: true});
+        for (const [id, it] of Object.entries(wk.items)) await fs.setDoc(fs.doc(db, "weeks", week, "items", id), it);
+        for (const r of s.receiptsArr.filter(r => r.wk === week)) { const {id, ...rest} = r; await fs.setDoc(fs.doc(db, "receipts", id), rest); }
+      }
+      return;
+    }
     const s = seedStructures();
     for (const [week, wk] of Object.entries(s.weeks)) {
       await fs.setDoc(fs.doc(db, "weeks", week), {carried: true});

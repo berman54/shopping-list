@@ -29,5 +29,23 @@ window.SEED = {
   ],
   receipts: [
     {date:"2026-12-18", store:"סופר (שם הסניף לא בצילום)", lines:57, total:495.20}
-  ]
+  ],
+  previousWeeks: [{
+    weekId:"2026-12-06",
+    items:[
+      {name:"לחמניות", qty:1, unit:"יח'", category:"bakery", price:51.2, pricePer:"unit", bought:false},
+      {name:"לחם טל", qty:1, unit:"יח'", category:"bakery", price:null, bought:false},
+      {name:"חלב", qty:2, unit:"יח'", category:"dairy", price:7.35, pricePer:"unit", bought:true},
+      {name:"שניצל דג", qty:1, unit:"יח'", category:"frozen", price:null, bought:false},
+      {name:"ג'ונגו", qty:1, unit:"יח'", category:"frozen", price:42.9, pricePer:"unit", bought:true},
+      {name:"סריראצה מיונז", qty:1, unit:"יח'", category:"pantry", price:null, bought:false},
+      {name:"פולנטה", qty:1, unit:"יח'", category:"pantry", price:6.5, pricePer:"unit", bought:false},
+      {name:"קרוטונים", qty:1, unit:"יח'", category:"pantry", price:27.9, pricePer:"unit", bought:true},
+      {name:"סקיני פסטה", qty:2, unit:"יח'", category:"pantry", price:13.5, pricePer:"unit", bought:true},
+      {name:"נייר סופג", qty:1, unit:"יח'", category:"cleaning", price:null, bought:true},
+      {name:"משקפיים", qty:1, unit:"יח'", category:"other", price:49, pricePer:"unit", bought:true},
+      {name:"קולה", qty:1, unit:"יח'", category:"other", price:null, bought:true}
+    ],
+    receipts:[{date:"2026-12-11", store:"יוניברס עמק חפר", lines:58, total:980.43}]
+  }]
 };
