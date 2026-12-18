@@ -522,8 +522,12 @@ async function firebaseStore() {
     $("gate").hidden = !!allowed;
     $("app").hidden = !allowed;
     $("userbar").hidden = !u;
-    $("who").textContent = u ? (u.displayName || u.email) : "";
-    if (u?.displayName && !$("my-name").value) {
+    const mappedName = u?.email ? (cfg.namesByEmail || {})[u.email.toLowerCase()] : null;
+    $("who").textContent = u ? (mappedName || u.displayName || u.email) : "";
+    if (mappedName) {
+      $("my-name").value = mappedName;
+      localStorage.setItem("shopping-my-name", mappedName);
+    } else if (u?.displayName && !$("my-name").value) {
       $("my-name").value = u.displayName.split(" ")[0];
       localStorage.setItem("shopping-my-name", $("my-name").value);
     }

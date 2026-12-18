@@ -12,6 +12,13 @@ window.SHOPPING_CONFIG = {
   },
   // Google account emails allowed to use the family list.
   googleClientId: "154338326885-2u3q8lak558bsfqvk2tp6a8blqnj7625.apps.googleusercontent.com",
+  namesByEmail: {
+    "berman.tal@gmail.com": "טל",
+    "tal@wowsigns.co.il": "טל",
+    "bermantal54@gmail.com": "רני",
+    "gybrmn@gmail.com": "גיא",
+    "berman.ravid@gmail.com": "רביד"
+  },
   allowedEmails: [
     "berman.tal@gmail.com",
     "tal@wowsigns.co.il",
