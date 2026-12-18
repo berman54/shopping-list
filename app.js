@@ -332,6 +332,13 @@ function wireUI() {
     }
   };
   setInterval(checkWeek, 60000);
+  // Exact rollover at Sunday 00:00 local time while the page is open.
+  const scheduleMidnight = () => {
+    const now = new Date();
+    const next = new Date(now); next.setHours(24, 0, 0, 500);
+    setTimeout(async () => { await checkWeek(); scheduleMidnight(); }, next - now);
+  };
+  scheduleMidnight();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) checkWeek(); });
   window.addEventListener("focus", checkWeek);
 }
