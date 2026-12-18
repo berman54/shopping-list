@@ -11,6 +11,7 @@ window.SHOPPING_CONFIG = {
     appId: "1:154338326885:web:3339c42bd204687437898c"
   },
   // Google account emails allowed to use the family list.
+  googleClientId: "154338326885-2u3q8lak558bsfqvk2tp6a8blqnj7625.apps.googleusercontent.com",
   allowedEmails: [
     "berman.tal@gmail.com",
     "tal@wowsigns.co.il",

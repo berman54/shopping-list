@@ -7,14 +7,15 @@
 <title>🛒 רשימת קניות</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261218b">
+<link rel="stylesheet" href="styles.css?v=20261218c">
 </head>
 <body>
 <main>
   <section id="gate" class="card" hidden>
     <h1>🛒 רשימת קניות</h1>
     <p>הרשימה משותפת לבני הבית בלבד. התחברו עם חשבון Google שהוזמן לרשימה.</p>
-    <button id="signin" class="add-btn" type="button">התחברות עם Google</button>
+    <div id="gsi-button"></div>
+    <button id="signin" class="add-btn" type="button" hidden>התחברות עם Google</button>
     <p id="gate-note" class="note"></p>
   </section>
 
@@ -131,8 +132,9 @@
   </div>
 </div>
 
-<script src="config.js?v=20261218b"></script>
-<script src="seed-data.js?v=20261218b"></script>
-<script type="module" src="app.js?v=20261218b"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="config.js?v=20261218c"></script>
+<script src="seed-data.js?v=20261218c"></script>
+<script type="module" src="app.js?v=20261218c"></script>
 </body>
 </html>

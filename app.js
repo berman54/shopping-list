@@ -399,9 +399,26 @@ async function firebaseStore() {
   let unsubs = [];
   const itemsCol = week => fs.collection(db, "weeks", week, "items");
 
-  $("signin").onclick = () => authMod.signInWithRedirect(auth, new authMod.GoogleAuthProvider())
-    .catch(e => { $("gate-note").textContent = "ההתחברות נכשלה: " + e.message; });
-  authMod.getRedirectResult(auth).catch(e => { $("gate-note").textContent = "ההתחברות נכשלה: " + e.message; });
+  // Google Identity Services: sign-in completes in-page (no cross-domain
+  // redirect/popup, which browsers block on github.io).
+  const initGsi = () => {
+    if (!window.google?.accounts?.id || !cfg.googleClientId) return false;
+    window.google.accounts.id.initialize({
+      client_id: cfg.googleClientId,
+      callback: resp => {
+        const cred = authMod.GoogleAuthProvider.credential(resp.credential);
+        authMod.signInWithCredential(auth, cred)
+          .catch(e => { $("gate-note").textContent = "ההתחברות נכשלה: " + e.message; });
+      }
+    });
+    window.google.accounts.id.renderButton($("gsi-button"),
+      {theme:"filled_blue", size:"large", text:"signin_with", locale:"he", width:280});
+    return true;
+  };
+  if (!initGsi()) {
+    const t = setInterval(() => { if (initGsi()) clearInterval(t); }, 300);
+    setTimeout(() => clearInterval(t), 10000);
+  }
   $("signout").onclick = () => authMod.signOut(auth);
 
   async function seedIfEmpty() {
