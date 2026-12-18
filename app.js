@@ -115,8 +115,14 @@ function render() {
   const year = new Date(viewWeek + "T00:00:00").getFullYear();
   $("week-label").textContent = `שבוע ${fmtDate(viewWeek)} – ${fmtDate(addDays(viewWeek,6))}.${year}`;
   $("next-week").disabled = viewWeek >= currentWeek;
-  $("past-banner").hidden = viewWeek >= currentWeek;
-  $("goto-current").hidden = viewWeek >= currentWeek;
+  const readOnly = viewWeek < currentWeek;
+  $("past-banner").hidden = !readOnly;
+  $("goto-current").hidden = !readOnly;
+  $("add-form").hidden = readOnly;
+  document.querySelector(".help").hidden = readOnly;
+  document.querySelector(".my-name").hidden = readOnly;
+  $("clear-bought").hidden = readOnly;
+  $("clear-all").hidden = readOnly;
 
   const left = items.filter(i => !i.x);
   $("remaining-count").textContent = `נשארו ${left.length} מתוך ${items.length}`;
@@ -146,9 +152,15 @@ function render() {
           <div class="meta">${item.q != null ? `${item.q} ${esc(item.u || "יח'")}` : ""}${est != null ? ` &nbsp;≈ ${fmtMoney(est)}` : ""}</div>
         </div>
         <button class="del" aria-label="מחק ${esc(item.n)}">🗑</button>`;
-      row.querySelector(".check").onclick = e => { e.stopPropagation(); store.update(viewWeek, item.id, {x: !item.x}); };
-      row.querySelector(".del").onclick = e => { e.stopPropagation(); confirmInPage(`למחוק את ${item.n}?`, () => store.remove(viewWeek, item.id)); };
-      row.onclick = () => openEdit(item);
+      if (readOnly) {
+        row.querySelector(".check").disabled = true;
+        row.querySelector(".del").hidden = true;
+        row.style.cursor = "default";
+      } else {
+        row.querySelector(".check").onclick = e => { e.stopPropagation(); store.update(viewWeek, item.id, {x: !item.x}); };
+        row.querySelector(".del").onclick = e => { e.stopPropagation(); confirmInPage(`למחוק את ${item.n}?`, () => store.remove(viewWeek, item.id)); };
+        row.onclick = () => openEdit(item);
+      }
       section.appendChild(row);
     }
     list.appendChild(section);
