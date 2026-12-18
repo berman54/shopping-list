@@ -116,6 +116,7 @@ function render() {
   $("week-label").textContent = `שבוע ${fmtDate(viewWeek)} – ${fmtDate(addDays(viewWeek,6))}.${year}`;
   $("next-week").disabled = viewWeek >= currentWeek;
   $("past-banner").hidden = viewWeek >= currentWeek;
+  $("goto-current").hidden = viewWeek >= currentWeek;
 
   const left = items.filter(i => !i.x);
   $("remaining-count").textContent = `נשארו ${left.length} מתוך ${items.length}`;
